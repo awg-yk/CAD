@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>図1 立体シミュレーション</title>
+<style>
+body{margin:0;font-family:sans-serif;display:flex;height:100vh;color:#222}
+#view{flex:1;min-width:0}
+#ui{width:290px;padding:12px;overflow:auto;background:#fff;border-left:1px solid #ccc;font-size:13px}
+#ui h3{margin:4px 0 8px;font-size:15px} label{display:block;margin-top:9px} input[type=range]{width:100%}
+button,select{margin:3px 3px 0 0;padding:4px 8px} #phase{margin:8px 0;padding:8px;background:#fff6d6;border-radius:6px;font-weight:bold}
+#stat{font-family:monospace;font-size:12px;margin-bottom:6px} small{color:#555;line-height:1.5;display:block;margin-top:10px}
+.k span{display:inline-block;width:10px;height:10px;margin-right:4px}
+@media(max-width:700px){body{flex-direction:column}#ui{width:auto;height:42vh;border:0}}
+</style></head><body>
+<div id="view"></div>
+<div id="ui">
+<h3>図1 山地周辺の空気塊（北半球）</h3>
+<div id="phase"></div><div id="stat"></div>
+<button id="play">⏸ 一時停止</button><button id="reset">↺ 最初から</button>
+<div>視点: <button id="view1">斜め</button><button id="viewTop">真上</button><button id="viewSide">真横</button></div>
+<small style="margin-top:2px">ドラッグで回転 / ホイールで拡大縮小 / 右ドラッグで移動</small>
+<label>大気の安定度<select id="pre"><option value="stable">安定（論文の仮定）</option><option value="neutral">中立（山を越える）</option><option value="vstable">非常に安定</option></select>
+<input id="stab" type="range" min="0" max="3" step="0.05" value="1.5"><span id="stabv"></span></label>
+<label>コリオリ係数 f <span id="fv"></span><input id="f" type="range" min="0.3" max="2" step="0.05" value="1"></label>
+<label>気圧傾度力 PGF <span id="Gv"></span><input id="G" type="range" min="0.3" max="2" step="0.05" value="1"></label>
+<label>摩擦 friction <span id="kv"></span><input id="k" type="range" min="0" max="0.8" step="0.05" value="0.5"></label>
+<label>再生速度 <span id="speedv"></span><input id="speed" type="range" min="0.2" max="3" step="0.1" value="1"></label>
+<label><input type="checkbox" id="vec" checked> 力のベクトルを表示</label>
+<label><input type="checkbox" id="many" checked> 多数の気塊と空気の集積（赤い柱＝気圧上昇）</label>
+<div class="k" style="margin-top:8px"><span style="background:#000"></span>V 風 <span style="background:#d62728"></span>PGF <span style="background:#1f77b4"></span>Co <span style="background:#2ca02c"></span>friction</div>
+<small>黒い大きな球が図1の気塊（①→②→③）。青い小球は同条件の他の気塊で、斜面に沿って南へ流れながら溜まると赤い柱が伸びます（＝リッジ形成）。<br>「中立」にすると斜面で減速せず山を越え、トラップされません。安定度が効くことを確かめられます。<br>※模式的な簡易モデルであり、実際の数値シミュレーションではありません。</small>
+</div>
+<script>/*BUNDLE*/</script></body></html>
